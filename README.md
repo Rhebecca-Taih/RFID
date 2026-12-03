@@ -1,4 +1,6 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:000000,100:8323b5&section=header&text=%E2%8B%86%CB%9A%CB%96%C2%B0Automa%C3%A7%C3%A3o%20de%20Opera%C3%A7%C3%B5es%20RFID%E2%8B%86%CB%9A%CB%96%C2%B0&fontSize=18&fontColor=deaaf9&fontAlignY=34" alt="Automação de Operações RFID"/>
+<div align="center">
+  <img src="./assets/readme/cabecalho.svg" width="100%" alt="Automação RFID"/>
+</div>
 
 <div align="center">
   <font size="4" color="#8323B5"><b>⋆.˚✮𖹭✮˚.⋆ VISÃO GERAL ⋆.˚✮𖹭✮˚.⋆</b></font>
@@ -27,7 +29,7 @@
 
 <br>
 
-## ⋆˚✮ Contexto
+## <img src="./assets/readme/titulo-contexto.svg" width="100%" alt="⋆˚✮ Contexto"/>
 
 Um setor da cadeia de suprimentos operava inteiramente à mão: aprovação de
 pedidos de etiqueta RFID num portal web, manutenção da base mestra de pedidos e
@@ -37,7 +39,7 @@ automação foi construída por etapas: cada robô cobre uma parte do fluxo, nen
 precisa permanecer aberto o tempo todo, e qualquer máquina da rede retoma o
 processamento de onde a anterior parou.
 
-## ⋆˚✮ Funcionalidades
+## <img src="./assets/readme/titulo-funcionalidades.svg" width="100%" alt="⋆˚✮ Funcionalidades"/>
 
 | Robô | Função |
 | :--- | :--- |
@@ -55,7 +57,7 @@ processamento de onde a anterior parou.
 - **Bip**: conferir no portal web os pedidos impressos de um lote e registrar o
   resultado da conferência de cada pedido.
 
-## ⋆˚✮ Destaques técnicos
+## <img src="./assets/readme/titulo-destaques-tecnicos.svg" width="100%" alt="⋆˚✮ Destaques técnicos"/>
 
 - **Lock distribuído com heartbeat**: apenas uma máquina executa um robô por
   vez; o lock expira automaticamente caso um computador trave sem liberá-lo.
@@ -78,7 +80,7 @@ processamento de onde a anterior parou.
 - **Aplicação na bandeja do sistema**, com janela de histórico em tempo real e
   tema escuro, construída em customtkinter.
 
-## ⋆˚✮ Aprofundamento do Projeto
+## <img src="./assets/readme/titulo-aprofundamento-do-projeto.svg" width="100%" alt="⋆˚✮ Aprofundamento do Projeto"/>
 
 ### ✮ Como funciona
 
@@ -116,13 +118,15 @@ publicado como peça de portfólio.
 ⋆˚✮ A configuração real de cada robô fica num `.env` (não versionado), na pasta
 do robô ou em `Config_Cg/`. Referências em cada `env.exemplo`.
 
-## ⋆˚✮ Stack
+## <img src="./assets/readme/titulo-stack.svg" width="100%" alt="⋆˚✮ Stack"/>
 
 `Python 3.10+` · `Selenium` · `pywin32 / win32com` · `pandas` · `openpyxl` ·
 `customtkinter` · `pystray` · Somente Windows
 
-## ⋆˚✮ Autora
+## <img src="./assets/readme/titulo-autora.svg" width="100%" alt="⋆˚✮ Autora"/>
 
 Feito por [Rhebecca Tainara](https://linkedin.com/in/rhebecca-tainara)
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8323b5,100:000000&section=footer" alt=""/>
+<div align="center">
+  <img src="./assets/readme/rodape.svg" width="100%" alt="Feito com amor por Rhebecca"/>
+</div>
