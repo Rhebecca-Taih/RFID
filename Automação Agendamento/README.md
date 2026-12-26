@@ -1,113 +1,113 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:000000,100:8323b5&section=header&text=%E2%8B%86%CB%9A%CB%96%C2%B0Agendamento%E2%8B%86%CB%9A%CB%96%C2%B0&fontSize=18&fontColor=deaaf9&fontAlignY=34" alt="Agendamento"/>
-
-<div align="center">
-  <font size="4" color="#8323B5"><b>⋆.˚✮𖹭✮˚.⋆ VISÃO GERAL ⋆.˚✮𖹭✮˚.⋆</b></font>
-</div>
+<img src="../assets/readme/agendamento/cabecalho.svg" width="100%" alt="Agendamento: sempre a versão mais recente, um nome fixo no destino, de olho na pasta de rede"/>
 
 <br>
 
 <div align="center">
   <samp>
-    Vigia uma pasta de rede onde vários arquivos de agendamento de<br>
-    logística podem existir ao mesmo tempo e mantém sempre a versão<br>
-    mais recente copiada para a pasta de envio, com nome fixo.
+    Mantém a versão mais recente do arquivo de agendamento<br>
+    na pasta de envio, sempre com nome fixo.
   </samp>
+  <br><br>
+  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python"/>
+  <img src="https://img.shields.io/badge/Windows-000000?style=for-the-badge&logo=windows11&logoColor=deaaf9" alt="Windows"/>
+  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge&labelColor=000000" alt="Status: finalizado"/>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python" />
-  <img src="https://img.shields.io/badge/Windows-000000?style=for-the-badge&logo=windows11&logoColor=deaaf9" alt="Windows" />
-  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge" alt="Status: finalizado" />
+  <img src="../assets/readme/agendamento/caminho.svg" width="100%" alt="Caminho do arquivo: o robô vigia a origem, copia o mais recente com nome fixo para a pasta de envio e confere a cópia"/>
+  <br>
+  <sub>O caminho do arquivo, da pasta de origem à pasta de envio</sub>
 </div>
 
 <br>
 
-## ⋆˚✮ Contexto
+<h2 align="center"><samp>⋆˚✮ Contexto</samp></h2>
 
-A cópia do arquivo de agendamento de logística para a pasta de envio era
-feita manualmente, várias vezes ao dia. Este robô automatiza essa etapa,
-identificando sempre a versão mais recente entre os arquivos disponíveis
-na origem.
+<br>
 
-## ⋆˚✮ Funcionalidades
+<img align="left" width="36" src="../assets/readme/icone-info-3.svg" alt=""/> A cópia do arquivo de agendamento de logística para a pasta de envio era feita manualmente, várias vezes ao dia. Este robô automatiza essa etapa e identifica a versão mais recente mesmo com vários arquivos na origem ao mesmo tempo.
 
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| Detecção do arquivo mais recente | Identifica a versão mais atual pela data de modificação real, mesmo com vários arquivos na origem ao mesmo tempo |
-| Cópia com nome fixo | Salva sempre com o mesmo nome no destino, pronta para o próximo processo consumir |
-| Verificação de integridade | Confere se o tamanho da cópia corresponde ao original antes de considerar sucesso |
-| Pausa noturna | Encerra às 20h e retoma automaticamente às 7h30 |
-| Alta disponibilidade | Pode ser iniciado em qualquer máquina da rede, com proteção contra duas execuções simultâneas |
+<br>
 
-## ⋆˚✮ Destaques técnicos
+<h2 align="center"><samp>⋆˚✮ Funcionalidades</samp></h2>
 
-- **Lock distribuído com heartbeat** — impede duas máquinas copiando ao
-  mesmo tempo; se a máquina ativa parar de responder por mais de duas
-  horas, outra assume o processamento automaticamente.
-- **Chamadas de rede com limite de tempo** — toda operação que toca a
-  pasta de rede (listar, copiar, ler data de modificação) executa com um
-  teto de tempo próprio, para nunca ficar bloqueada indefinidamente numa
-  conexão instável.
-- **Recópia ao retomar da pausa noturna** — garante que a versão mais
-  recente esteja disponível no destino, mesmo sem mudança detectada
-  durante a pausa.
-- **Checagem periódica e histórico arquivado** — a cada 3 horas, a origem
-  é conferida contra o último arquivo copiado, e o histórico de cada dia
-  fica arquivado por 30 dias.
-- **Continuidade com a rede indisponível** — o ciclo principal é
-  supervisionado e reiniciado após uma falha inesperada; enquanto a rede
-  está inacessível, os registros seguem numa pasta local, e o log
-  principal indica o período de indisponibilidade quando o acesso volta.
-- **Auto-instalação** — dependências instaladas automaticamente na
-  primeira execução, com progresso visível na tela.
+<div align="center">
+  <img src="../assets/readme/agendamento/cartao-copia-certa.svg" width="412" alt="Cópia certa: Versão mais recente pela data; Nome fixo no destino; Tamanho conferido na cópia; Várias tentativas de cópia"/>
+  <img src="../assets/readme/agendamento/cartao-operacao-continua.svg" width="412" alt="Operação contínua: Uma máquina ativa por vez; Início em qualquer máquina; Pausa das 20h às 7h30; Histórico guardado por 30 dias"/>
+</div>
 
-## ⋆˚✮ Aprofundamento do Projeto
+<br>
 
-### ✮ Como funciona
+<h2 align="center"><samp>⋆˚✮ Destaques técnicos</samp></h2>
 
-```text
-1. Lista os arquivos da origem e identifica o mais recente
-   (por data de modificação real)
-2. Confere se a origem mudou desde a última verificação
-    ├─ Não mudou → aguarda a próxima verificação
-    └─ Mudou     → aguarda um intervalo curto, copia, confere o tamanho e registra o resultado
-3. Copia para o destino, sempre com nome fixo
-4. Pausa automática à noite, retomada automática pela manhã
-```
+<br>
 
-### ✮ Pré-Requisitos
+<img align="left" width="36" src="../assets/readme/icone-trava.svg" alt=""/> **Lock distribuído com heartbeat:** apenas uma máquina processa por vez; se a máquina ativa parar de responder por mais de duas horas, outra assume automaticamente.
 
-Este robô depende da rede corporativa — não é executável fora desse
-ambiente, nem para teste. Este repositório está publicado como peça de
-portfólio.
+<img align="left" width="36" src="../assets/readme/icone-relogio.svg" alt=""/> **Chamadas de rede com limite de tempo:** listar, copiar e ler a data de modificação executam com um teto de tempo próprio, o que mantém o ciclo em andamento em conexões instáveis.
 
-| Ferramenta | Motivo |
-| :--- | :--- |
-| Python 3.10+ | Interpretador que executa o robô |
-| Windows | Único sistema operacional suportado |
-| Acesso à rede corporativa | Pastas de origem e destino do arquivo monitorado |
+<img align="left" width="36" src="../assets/readme/icone-sino.svg" alt=""/> **Cópia ao retomar da pausa noturna:** a versão mais recente fica disponível no destino logo no início do dia.<br><br>
 
-### ✮ Configuração
+<img align="left" width="36" src="../assets/readme/icone-olho.svg" alt=""/> **Checagem periódica:** a cada 3 horas, a origem é comparada com o último arquivo copiado.<br><br>
 
-⋆˚✮ A configuração real fica em `Config_Cg/.env` (não versionado).
-Referências em `Config_Cg/env.exemplo`.
+<img align="left" width="36" src="../assets/readme/icone-nuvem.svg" alt=""/> **Continuidade sem rede:** o ciclo principal é supervisionado e reiniciado quando necessário; sem acesso à rede, os registros seguem em uma pasta local, e o log principal indica o período de indisponibilidade.
 
-| Variável | O que controla |
-| :--- | :--- |
-| `ORIGEM_PASTA` / `ORIGEM_PADRAO` | Pasta de origem e padrão de nome dos arquivos monitorados |
-| `DESTINO_PASTA` / `NOME_DESTINO` | Pasta de destino e nome fixo salvo ali |
-| `MINUTOS_ESPERA` | Minutos de espera após detectar um arquivo novo, antes de copiar |
-| `INTERVALO_CHECK` | Segundos entre cada verificação |
-| `MAX_TENTATIVAS` | Tentativas de cópia antes de registrar falha definitiva |
+<img align="left" width="36" src="../assets/readme/icone-baixar.svg" alt=""/> **Autoinstalação:** dependências instaladas na primeira execução, com progresso visível na tela.<br><br>
 
-## ⋆˚✮ Stack
+<br>
 
-`Python 3.10+` · `customtkinter` · `pystray` · `python-dotenv` · Somente Windows
+<h2 align="center"><samp>⋆˚✮ Aprofundamento do Projeto</samp></h2>
 
-## ⋆˚✮ Autora
+<h3 align="center"><samp>✮ Como funciona</samp></h3>
 
-Feito por [Rhebecca Tainara](https://linkedin.com/in/rhebecca-tainara)
+<div align="center">
+  <img src="../assets/readme/agendamento/etapa-a-cada-verificacao.svg" width="412" alt="1. A cada verificação: Lista os arquivos da origem; Localiza o mais recente pela data; Confere se a origem mudou"/>
+  <img src="../assets/readme/agendamento/etapa-ao-detectar-mudanca.svg" width="412" alt="2. Ao detectar mudança: Aguarda um intervalo curto; Copia com o nome fixo; Confere o tamanho e registra"/>
+  <img src="../assets/readme/agendamento/etapa-a-cada-3-horas.svg" width="412" alt="3. A cada 3 horas: Compara a origem com a última cópia; Registra o resultado da comparação; Guarda o histórico por 30 dias"/>
+  <img src="../assets/readme/agendamento/etapa-ao-fim-da-pausa-noturna.svg" width="412" alt="4. Ao fim da pausa noturna: Retoma sozinho às 7h30; Copia a versão mais recente; Volta a vigiar a origem"/>
+</div>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8323b5,100:000000&section=footer" alt=""/>
+<h3 align="center"><samp>✮ Pré-Requisitos</samp></h3>
+
+<img align="left" width="36" src="../assets/readme/icone-info.svg" alt=""/> Este robô depende da rede corporativa e não é executável fora desse ambiente, nem para teste. Este repositório está publicado como peça de portfólio.
+
+<div align="center">
+  <img src="../assets/readme/ferramenta-python-3-10.svg" width="412" alt="Python 3.10+: execução dos robôs"/>
+  <img src="../assets/readme/ferramenta-windows.svg" width="412" alt="Windows: ambiente das automações"/>
+  <img src="../assets/readme/ferramenta-rede-corporativa.svg" width="412" alt="Rede corporativa: pastas, planilhas e portal internos"/>
+</div>
+
+<h3 align="center"><samp>✮ Configuração</samp></h3>
+
+<img align="left" width="36" src="../assets/readme/icone-engrenagem.svg" alt=""/> A configuração real fica em `Config_Cg/.env` (não versionado). Referências em [`env.exemplo`](./Config_Cg/env.exemplo).<br><br>
+
+<div align="center">
+  <img src="../assets/readme/agendamento/ajuste-pastas.svg" width="412" alt="Pastas. ORIGEM_PASTA / ORIGEM_PADRAO: pasta e padrão de nome dos arquivos; DESTINO_PASTA / NOME_DESTINO: pasta e nome fixo da cópia"/>
+  <img src="../assets/readme/agendamento/ajuste-ritmo.svg" width="412" alt="Ritmo. MINUTOS_ESPERA: minutos entre detectar e copiar; INTERVALO_CHECK: segundos entre as verificações; MAX_TENTATIVAS: tentativas de cópia"/>
+</div>
+
+<br>
+
+<h2 align="center"><samp>⋆˚✮ Stack</samp></h2>
+
+<div align="center">
+  <img src="../assets/readme/stack-python.svg" width="98" alt="Python"/>
+  <img src="../assets/readme/stack-windows.svg" width="98" alt="Windows"/>
+  <img src="../assets/readme/stack-customtkinter.svg" width="98" alt="customtkinter"/>
+  <img src="../assets/readme/stack-pystray.svg" width="98" alt="pystray"/>
+</div>
+
+<br>
+<br>
+
+<div align="center">
+  <samp>Feito por <a href="https://linkedin.com/in/rhebecca-tainara">Rhebecca Santos</a></samp>
+  <br>
+  <sub><a href="./DOCUMENTACAO.md">Documentação técnica</a> · <a href="../README.md">Todos os robôs</a> · <a href="../LICENSE">Licença</a></sub>
+</div>
+
+<br>
+
+<img src="../assets/readme/rodape.svg" width="100%" alt=""/>

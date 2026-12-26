@@ -1,103 +1,110 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:000000,100:8323b5&section=header&text=%E2%8B%86%CB%9A%CB%96%C2%B0Preparador%E2%8B%86%CB%9A%CB%96%C2%B0&fontSize=18&fontColor=deaaf9&fontAlignY=34" alt="Preparador"/>
-
-<div align="center">
-  <font size="4" color="#8323B5"><b>⋆.˚✮𖹭✮˚.⋆ VISÃO GERAL ⋆.˚✮𖹭✮˚.⋆</b></font>
-</div>
+<img src="../../assets/readme/preparador/cabecalho.svg" width="100%" alt="Preparador: escolher a data e o setor, a consulta se atualiza, a fila sai pronta"/>
 
 <br>
 
 <div align="center">
   <samp>
-    A pessoa escolhe Data e Setor na tela; o robô atualiza a query de<br>
-    pedidos, valida os fornecedores e entrega a fila pronta para o<br>
-    Aprovador processar.
+    A partir de uma data e um setor, atualiza a consulta<br>
+    de pedidos e entrega a fila pronta para a aprovação.
   </samp>
+  <br><br>
+  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python"/>
+  <img src="https://img.shields.io/badge/Excel_·_win32com-000000?style=for-the-badge&logo=microsoftexcel&logoColor=deaaf9" alt="Excel · win32com"/>
+  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge&labelColor=000000" alt="Status: finalizado"/>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python" />
-  <img src="https://img.shields.io/badge/Excel_·_win32com-000000?style=for-the-badge&logo=microsoftexcel&logoColor=deaaf9" alt="Excel / win32com" />
-  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge" alt="Status: finalizado" />
+  <img src="../../assets/readme/preparador/esteira.svg" width="100%" alt="Esteira de pedidos animada, com o Preparador em destaque: o Preparador monta a fila, o Aprovador confere e aprova, e a Impressão imprime a etiqueta"/>
+  <br>
+  <sub>Primeira etapa da esteira de pedidos</sub>
 </div>
 
 <br>
 
-## ⋆˚✮ Contexto
+<h2 align="center"><samp>⋆˚✮ Contexto</samp></h2>
 
-Primeira etapa do pipeline de aprovação de pedidos: a partir de uma data e
-um setor escolhidos manualmente, prepara a fila que o Aprovador vai
-processar em seguida — sem precisar mexer em fórmula ou planilha
-diretamente.
+<br>
 
-## ⋆˚✮ Funcionalidades
+<img align="left" width="36" src="../../assets/readme/icone-info-3.svg" alt=""/> Primeira etapa da esteira de pedidos: a partir de uma data e um setor escolhidos na tela, o Preparador atualiza a consulta, valida os fornecedores e monta a fila que o Aprovador processa em seguida, sem edição manual de fórmulas ou planilhas.
 
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| Atualização de query via Excel | Atualiza a query de pedidos (RefreshAll) por automação do Excel, sem intervenção manual |
-| Validação de dados | Confere se a query trouxe os dados esperados antes de seguir |
-| Validação de fornecedor | Pausa e mostra uma tela de revisão quando encontra um fornecedor ainda não mapeado |
-| Entrega automática ao Aprovador | Copia o resultado pronto para a pasta vigiada pelo Aprovador |
-| Acompanhamento do ciclo | Mostra o tempo decorrido enquanto aguarda o sinal de conclusão do Aprovador |
+<br>
 
-## ⋆˚✮ Destaques técnicos
+<h2 align="center"><samp>⋆˚✮ Funcionalidades</samp></h2>
 
-- **Automação de Excel via win32com** — atualiza a query (RefreshAll) e
-  confere se os dados trazidos correspondem ao esperado antes de seguir.
-- **Validação de fornecedor protegida** — pausa e mostra uma tela de
-  revisão quando encontra um fornecedor ainda não mapeado.
-- **Espera não bloqueante pelo Aprovador** — mostra o tempo decorrido
-  enquanto aguarda o sinal de conclusão, com opção de seguir sem esperar
-  o sinal a qualquer momento.
-- **Auto-instalação** — dependências instaladas automaticamente na
-  primeira execução, com progresso visível na tela.
+<div align="center">
+  <img src="../../assets/readme/preparador/cartao-consulta-de-pedidos.svg" width="412" alt="Consulta de pedidos: Data e setor na tela; Consulta atualizada pelo Excel; Dados conferidos antes da fila; Fornecedor novo em revisão"/>
+  <img src="../../assets/readme/preparador/cartao-entrega.svg" width="412" alt="Entrega: Fila enviada ao Aprovador; Tempo decorrido na tela; Sinal de fim do ciclo; Opção de seguir sem o sinal"/>
+</div>
 
-## ⋆˚✮ Aprofundamento do Projeto
+<br>
 
-### ✮ Como funciona
+<h2 align="center"><samp>⋆˚✮ Destaques técnicos</samp></h2>
 
-```text
-Pessoa escolhe Data + Setor e clica em Processar
-│
-├─ Atualiza a query, valida os dados trazidos, ajusta a fórmula da
-│   última coluna
-├─ Copia o resultado para a pasta do Aprovador
-│
-└─ Aguarda o sinal do Aprovador
-    ├─ Ciclo concluído  → libera a tela para a próxima data
-    └─ Falha sinalizada → mostra o motivo, mesmas opções
-```
+<br>
 
-### ✮ Pré-Requisitos
+<img align="left" width="36" src="../../assets/readme/icone-engrenagem.svg" alt=""/> **Automação de Excel via win32com:** atualiza a consulta (`RefreshAll`) e confere se os dados trazidos correspondem ao esperado antes de seguir.
 
-Este robô depende da rede corporativa — não é executável fora desse
-ambiente, nem para teste. Este repositório está publicado como peça de
-portfólio.
+<img align="left" width="36" src="../../assets/readme/icone-olho.svg" alt=""/> **Validação de fornecedor:** pausa e mostra uma tela de revisão quando encontra um fornecedor ainda não mapeado.
 
-| Ferramenta | Motivo |
-| :--- | :--- |
-| Python 3.10+ | Interpretador que executa o robô |
-| Windows + Excel | Automação via win32com exige Excel instalado |
-| Acesso à rede corporativa | Planilha de fornecedores e entrega da fila para o Aprovador |
+<img align="left" width="36" src="../../assets/readme/icone-relogio.svg" alt=""/> **Espera não bloqueante pelo Aprovador:** mostra o tempo decorrido enquanto aguarda o sinal de conclusão, com a opção de seguir a qualquer momento.
 
-### ✮ Configuração
+<img align="left" width="36" src="../../assets/readme/icone-baixar.svg" alt=""/> **Autoinstalação:** dependências instaladas na primeira execução, com progresso visível na tela.<br><br>
 
-⋆˚✮ A configuração real fica em `../Config_Cg/.env` (não versionado).
-Referências em `../Config_Cg/env.exemplo`.
+<br>
 
-| Variável | O que controla |
-| :--- | :--- |
-| `CAMINHO_FORNECEDORES` | Planilha de mapeamento de fornecedores conhecidos |
-| `SETORES_PREPARADOR` | Setores disponíveis na tela, separados por vírgula |
+<h2 align="center"><samp>⋆˚✮ Aprofundamento do Projeto</samp></h2>
 
-## ⋆˚✮ Stack
+<h3 align="center"><samp>✮ Como funciona</samp></h3>
 
-`Python 3.10+` · `pywin32 / win32com` · `openpyxl` · `customtkinter` ·
-`tkcalendar` · Somente Windows
+<div align="center">
+  <img src="../../assets/readme/preparador/etapa-ao-clicar-em-processar.svg" width="412" alt="1. Ao clicar em Processar: Recebe a data e o setor; Atualiza a consulta no Excel; Ajusta a fórmula da última coluna"/>
+  <img src="../../assets/readme/preparador/etapa-ao-validar-os-dados.svg" width="412" alt="2. Ao validar os dados: Confere se vieram os dados esperados; Localiza fornecedor ainda não mapeado; Abre a tela de revisão, se preciso"/>
+  <img src="../../assets/readme/preparador/etapa-ao-entregar-a-fila.svg" width="412" alt="3. Ao entregar a fila: Copia o resultado para o Aprovador; Mostra o tempo de espera; Permite seguir a qualquer momento"/>
+  <img src="../../assets/readme/preparador/etapa-ao-receber-o-sinal.svg" width="412" alt="4. Ao receber o sinal: Libera a tela para a próxima data; Mostra o motivo de um ciclo parado"/>
+</div>
 
-## ⋆˚✮ Autora
+<h3 align="center"><samp>✮ Pré-Requisitos</samp></h3>
 
-Feito por [Rhebecca Tainara](https://linkedin.com/in/rhebecca-tainara)
+<img align="left" width="36" src="../../assets/readme/icone-info.svg" alt=""/> Este robô depende da rede corporativa e não é executável fora desse ambiente, nem para teste. Este repositório está publicado como peça de portfólio.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8323b5,100:000000&section=footer" alt=""/>
+<div align="center">
+  <img src="../../assets/readme/ferramenta-python-3-10.svg" width="412" alt="Python 3.10+: execução dos robôs"/>
+  <img src="../../assets/readme/ferramenta-microsoft-excel.svg" width="412" alt="Microsoft Excel: atualização de consultas via win32com"/>
+  <img src="../../assets/readme/ferramenta-windows.svg" width="412" alt="Windows: ambiente das automações"/>
+  <img src="../../assets/readme/ferramenta-rede-corporativa.svg" width="412" alt="Rede corporativa: pastas, planilhas e portal internos"/>
+</div>
+
+<h3 align="center"><samp>✮ Configuração</samp></h3>
+
+<img align="left" width="36" src="../../assets/readme/icone-engrenagem.svg" alt=""/> A configuração real fica em `Config_Cg/.env` (não versionado), compartilhada pelos três robôs da esteira. Referências em [`env.exemplo`](../Config_Cg/env.exemplo).
+
+<div align="center">
+  <img src="../../assets/readme/preparador/ajuste-fornecedores.svg" width="412" alt="Fornecedores. CAMINHO_FORNECEDORES: planilha de fornecedores conhecidos"/>
+  <img src="../../assets/readme/preparador/ajuste-tela.svg" width="412" alt="Tela. SETORES_PREPARADOR: setores da tela, separados por vírgula"/>
+</div>
+
+<br>
+
+<h2 align="center"><samp>⋆˚✮ Stack</samp></h2>
+
+<div align="center">
+  <img src="../../assets/readme/stack-python.svg" width="98" alt="Python"/>
+  <img src="../../assets/readme/stack-excel.svg" width="98" alt="Excel"/>
+  <img src="../../assets/readme/stack-windows.svg" width="98" alt="Windows"/>
+  <img src="../../assets/readme/stack-customtkinter.svg" width="98" alt="customtkinter"/>
+</div>
+
+<br>
+<br>
+
+<div align="center">
+  <samp>Feito por <a href="https://linkedin.com/in/rhebecca-tainara">Rhebecca Santos</a></samp>
+  <br>
+  <sub><a href="./DOCUMENTACAO.md">Documentação técnica</a> · <a href="../../README.md">Todos os robôs</a> · <a href="../../LICENSE">Licença</a></sub>
+</div>
+
+<br>
+
+<img src="../../assets/readme/rodape.svg" width="100%" alt=""/>

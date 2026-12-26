@@ -1,118 +1,117 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:000000,100:8323b5&section=header&text=%E2%8B%86%CB%9A%CB%96%C2%B0Impress%C3%A3o%E2%8B%86%CB%9A%CB%96%C2%B0&fontSize=18&fontColor=deaaf9&fontAlignY=34" alt="Impressão"/>
-
-<div align="center">
-  <font size="4" color="#8323B5"><b>⋆.˚✮𖹭✮˚.⋆ VISÃO GERAL ⋆.˚✮𖹭✮˚.⋆</b></font>
-</div>
+<img src="../../assets/readme/impressao/cabecalho.svg" width="100%" alt="Impressão: do pedido aprovado à etiqueta, etiqueta e impressora na tela, imprime só o necessário"/>
 
 <br>
 
 <div align="center">
   <samp>
-    A pessoa escolhe Data, Setor, Etiqueta e Impressora; o robô lê os<br>
-    pedidos aprovados, configura cada um no portal web e imprime —<br>
-    avaliando por critério próprio quando a impressão não é necessária.
+    Configura etiqueta e impressora e imprime, no portal web,<br>
+    cada pedido aprovado do lote.
   </samp>
+  <br><br>
+  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python"/>
+  <img src="https://img.shields.io/badge/Selenium-000000?style=for-the-badge&logo=selenium&logoColor=deaaf9" alt="Selenium"/>
+  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge&labelColor=000000" alt="Status: finalizado"/>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python" />
-  <img src="https://img.shields.io/badge/Selenium-000000?style=for-the-badge&logo=selenium&logoColor=deaaf9" alt="Selenium" />
-  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge" alt="Status: finalizado" />
+  <img src="../../assets/readme/impressao/esteira.svg" width="100%" alt="Esteira de pedidos animada, com o robô de Impressão em destaque: o Preparador monta a fila, o Aprovador confere e aprova, e a Impressão imprime a etiqueta"/>
+  <br>
+  <sub>Terceira etapa da esteira de pedidos</sub>
 </div>
 
 <br>
 
-## ⋆˚✮ Contexto
+<h2 align="center"><samp>⋆˚✮ Contexto</samp></h2>
 
-Terceira etapa do pipeline de aprovação de pedidos: a partir do que o
-Aprovador já aprovou, configura etiqueta e impressora e imprime cada
-pedido diretamente no portal web, analisando por critério próprio a
-necessidade de impressão em diferentes modos.
+<br>
 
-## ⋆˚✮ Funcionalidades
+<img align="left" width="36" src="../../assets/readme/icone-info-3.svg" alt=""/> Terceira etapa da esteira de pedidos: a partir do que o Aprovador já aprovou, a Impressão configura etiqueta e impressora e imprime cada pedido diretamente no portal web. Nos pedidos já processados por fora, um critério próprio avalia se a impressão é necessária.
 
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| Impressão configurada | Define etiqueta e impressora no portal antes de imprimir cada pedido |
-| Análise por critério | Avalia, para cada pedido já processado por fora, se a impressão é realmente necessária |
-| Consulta a planilha auxiliar | Confere disponibilidade de etiqueta física já impressa numa fonte auxiliar, por setor |
-| Histórico versionado | Cria um histórico de impressão com status de cada pedido, por data e setor |
-| Seletores configuráveis | Todos os seletores do portal ficam num arquivo JSON separado |
+<br>
 
-## ⋆˚✮ Destaques técnicos
+<h2 align="center"><samp>⋆˚✮ Funcionalidades</samp></h2>
 
-- **Cliques atômicos via JavaScript** — localizar o elemento, rolar até a
-  área visível e clicar acontecem num único comando, executado pelo
-  próprio navegador.
-- **Cópia local somente leitura da base mestra** — nunca abre o arquivo de
-  rede diretamente; outro robô pode estar escrevendo nele ao mesmo tempo.
-- **Lock distribuído com heartbeat** — impede que duas máquinas processem
-  o mesmo lote ao mesmo tempo; se a máquina ativa parar de responder por
-  mais de duas horas, outra assume o processamento automaticamente.
-- **Seletores em arquivo JSON separado** — quando o portal muda, o ajuste
-  é só ali, sem tocar em código.
-- **Auto-instalação** — dependências e cópia do Chrome/Driver da rede na
-  primeira execução em cada máquina, em etapas visíveis na tela antes da
-  escolha de Data e Setor.
+<div align="center">
+  <img src="../../assets/readme/impressao/cartao-impressao.svg" width="412" alt="Impressão: Data, setor e impressora na tela; Etiqueta configurada no portal; Pedidos aprovados impressos; Histórico por data e setor"/>
+  <img src="../../assets/readme/impressao/cartao-analise.svg" width="412" alt="Análise: Necessidade de impressão; Etiquetas já impressas; Cópia local da base mestra; Critério para cada modo"/>
+</div>
 
-## ⋆˚✮ Aprofundamento do Projeto
+<br>
 
-### ✮ Como funciona
+<h2 align="center"><samp>⋆˚✮ Destaques técnicos</samp></h2>
 
-```text
-Pessoa escolhe Data + Setor + Etiqueta + Impressora e clica em Processar
-│
-├─ Junta todos os ciclos de aprovação daquele dia/setor
-│
-├─ Processa cada pedido
-│   ├─ Aprovado                → configura Etiqueta + Impressora,
-│   │                             salva, confere e imprime
-│   └─ Já processado por fora  → classificado pelo critério de
-│                                 necessidade de impressão
-│
-└─ Grava um histórico de impressão, com status de cada pedido
-```
+<br>
 
-O acesso ao portal usa as credenciais da configuração compartilhada
-(`Config_Cg/.env`). Cada clique acontece num único
-comando JavaScript atômico, a partir do XPath configurado no JSON de
-seletores.
+<img align="left" width="36" src="../../assets/readme/icone-clique.svg" alt=""/> **Cliques atômicos via JavaScript:** localizar o elemento, rolar até a área visível e clicar acontecem em um único comando, executado pelo próprio navegador.
 
-### ✮ Pré-Requisitos
+<img align="left" width="36" src="../../assets/readme/icone-base.svg" alt=""/> **Cópia local somente leitura da base mestra:** a consulta acontece em uma cópia, e o arquivo de rede fica livre para o robô que grava nele.
 
-Este robô depende da rede corporativa e do portal de pedidos — não é
-executável fora desse ambiente, nem para teste. Este repositório está
-publicado como peça de portfólio.
+<img align="left" width="36" src="../../assets/readme/icone-lupa.svg" alt=""/> **Consulta a planilha auxiliar:** confere, por setor, as etiquetas físicas já impressas.<br><br>
 
-| Ferramenta | Motivo |
-| :--- | :--- |
-| Python 3.10+ | Interpretador que executa o robô |
-| Windows | Único sistema operacional suportado |
-| Acesso à rede corporativa | Cópia do Chrome/Driver, portal de pedidos e base mestra de pedidos |
+<img align="left" width="36" src="../../assets/readme/icone-codigo.svg" alt=""/> **Seletores em arquivo JSON separado:** quando o portal muda, o ajuste acontece no JSON, não no código.<br><br>
 
-### ✮ Configuração
+<img align="left" width="36" src="../../assets/readme/icone-trava.svg" alt=""/> **Lock distribuído com heartbeat:** apenas uma máquina processa por vez; se a máquina ativa parar de responder por mais de duas horas, outra assume automaticamente.
 
-⋆˚✮ A configuração real fica em `../Config_Cg/.env` (não versionado).
-Referências em `../Config_Cg/env.exemplo`.
+<img align="left" width="36" src="../../assets/readme/icone-baixar.svg" alt=""/> **Autoinstalação:** dependências e cópia do Chrome e do Chromedriver da rede na primeira execução de cada máquina, com progresso visível na tela.
 
-| Variável | O que controla |
-| :--- | :--- |
-| `CAMINHO_REDE_BASE_GERAL` | Cópia de rede da base mestra de pedidos, lida como referência |
-| `LINK_COLMEIA_ARTIGOS` | Link público de planilha auxiliar com etiquetas físicas disponíveis |
-| `MODELOS_ETIQUETA_IMPRESSAO` / `IMPRESSORAS_DISPONIVEIS` | Opções disponíveis na tela (opcional, já tem um padrão) |
+<br>
 
-Credenciais e URL do portal vêm da mesma seção do `.env` usada pelo
-Aprovador.
+<h2 align="center"><samp>⋆˚✮ Aprofundamento do Projeto</samp></h2>
 
-## ⋆˚✮ Stack
+<h3 align="center"><samp>✮ Como funciona</samp></h3>
 
-`Python 3.10+` · `Selenium` · `customtkinter` · `pystray` · `openpyxl` ·
-Somente Windows
+<div align="center">
+  <img src="../../assets/readme/impressao/etapa-ao-clicar-em-processar.svg" width="412" alt="1. Ao clicar em Processar: Recebe data, setor, etiqueta e impressora; Junta os ciclos aprovados do dia; Copia a base mestra para leitura"/>
+  <img src="../../assets/readme/impressao/etapa-em-cada-pedido-aprovado.svg" width="412" alt="2. Em cada pedido aprovado: Configura a etiqueta e a impressora; Salva e confere a configuração; Imprime no portal"/>
+  <img src="../../assets/readme/impressao/etapa-no-que-ja-foi-processado.svg" width="412" alt="3. No que já foi processado: Consulta as etiquetas já impressas; Avalia se a impressão é necessária; Classifica o pedido"/>
+  <img src="../../assets/readme/impressao/etapa-ao-terminar-o-lote.svg" width="412" alt="4. Ao terminar o lote: Grava o histórico de impressão; Organiza por data e setor; Registra o status de cada pedido"/>
+</div>
 
-## ⋆˚✮ Autora
+<h3 align="center"><samp>✮ Pré-Requisitos</samp></h3>
 
-Feito por [Rhebecca Tainara](https://linkedin.com/in/rhebecca-tainara)
+<img align="left" width="36" src="../../assets/readme/icone-info.svg" alt=""/> Este robô depende da rede corporativa e do portal de pedidos e não é executável fora desse ambiente, nem para teste. Este repositório está publicado como peça de portfólio.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8323b5,100:000000&section=footer" alt=""/>
+<div align="center">
+  <img src="../../assets/readme/ferramenta-python-3-10.svg" width="412" alt="Python 3.10+: execução dos robôs"/>
+  <img src="../../assets/readme/ferramenta-chrome-e-chromedriver.svg" width="412" alt="Chrome e Chromedriver: navegação no portal web"/>
+  <img src="../../assets/readme/ferramenta-windows.svg" width="412" alt="Windows: ambiente das automações"/>
+  <img src="../../assets/readme/ferramenta-rede-corporativa.svg" width="412" alt="Rede corporativa: pastas, planilhas e portal internos"/>
+</div>
+
+<h3 align="center"><samp>✮ Configuração</samp></h3>
+
+<img align="left" width="36" src="../../assets/readme/icone-engrenagem.svg" alt=""/> A configuração real fica em `Config_Cg/.env` (não versionado), compartilhada pelos três robôs da esteira. Referências em [`env.exemplo`](../Config_Cg/env.exemplo). As credenciais e o endereço do portal são os mesmos do Aprovador.
+
+<div align="center">
+  <img src="../../assets/readme/impressao/ajuste-referencias.svg" width="412" alt="Referências. CAMINHO_REDE_BASE_GERAL: cópia de rede da base mestra; LINK_COLMEIA_ARTIGOS: planilha de etiquetas já impressas"/>
+  <img src="../../assets/readme/impressao/ajuste-opcoes-da-tela.svg" width="412" alt="Opções da tela. MODELOS_ETIQUETA_IMPRESSAO: etiquetas disponíveis (opcional); IMPRESSORAS_DISPONIVEIS: impressoras disponíveis (opcional)"/>
+</div>
+
+<br>
+
+<h2 align="center"><samp>⋆˚✮ Stack</samp></h2>
+
+<div align="center">
+  <img src="../../assets/readme/stack-python.svg" width="98" alt="Python"/>
+  <img src="../../assets/readme/stack-selenium.svg" width="98" alt="Selenium"/>
+  <img src="../../assets/readme/stack-chrome.svg" width="98" alt="Chrome"/>
+  <img src="../../assets/readme/stack-excel.svg" width="98" alt="Excel"/>
+  <img src="../../assets/readme/stack-windows.svg" width="98" alt="Windows"/>
+  <img src="../../assets/readme/stack-customtkinter.svg" width="98" alt="customtkinter"/>
+  <img src="../../assets/readme/stack-pystray.svg" width="98" alt="pystray"/>
+</div>
+
+<br>
+<br>
+
+<div align="center">
+  <samp>Feito por <a href="https://linkedin.com/in/rhebecca-tainara">Rhebecca Santos</a></samp>
+  <br>
+  <sub><a href="./DOCUMENTACAO.md">Documentação técnica</a> · <a href="../../README.md">Todos os robôs</a> · <a href="../../LICENSE">Licença</a></sub>
+</div>
+
+<br>
+
+<img src="../../assets/readme/rodape.svg" width="100%" alt=""/>

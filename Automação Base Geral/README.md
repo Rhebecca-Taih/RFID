@@ -1,123 +1,117 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:000000,100:8323b5&section=header&text=%E2%8B%86%CB%9A%CB%96%C2%B0Base%20Geral%E2%8B%86%CB%9A%CB%96%C2%B0&fontSize=18&fontColor=deaaf9&fontAlignY=34" alt="Base Geral"/>
-
-<div align="center">
-  <font size="4" color="#8323B5"><b>⋆.˚✮𖹭✮˚.⋆ VISÃO GERAL ⋆.˚✮𖹭✮˚.⋆</b></font>
-</div>
+<img src="../assets/readme/base-geral/cabecalho.svg" width="100%" alt="Base Geral: a base mestra sempre em dia, cada pedido na aba certa, sem conferência manual"/>
 
 <br>
 
 <div align="center">
   <samp>
-    Sincroniza automaticamente as planilhas de origem com a base mestra<br>
-    de pedidos na rede — sem duplicar, sem perder atualização, sem<br>
-    depender de conferência manual.
+    Sincroniza as planilhas de origem com a base mestra<br>
+    de pedidos na rede, em ciclo contínuo.
   </samp>
+  <br><br>
+  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python"/>
+  <img src="https://img.shields.io/badge/Selenium-000000?style=for-the-badge&logo=selenium&logoColor=deaaf9" alt="Selenium"/>
+  <img src="https://img.shields.io/badge/Excel_·_win32com-000000?style=for-the-badge&logo=microsoftexcel&logoColor=deaaf9" alt="Excel · win32com"/>
+  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge&labelColor=000000" alt="Status: finalizado"/>
 </div>
 
 <br>
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Python-000000?style=for-the-badge&logo=python&logoColor=deaaf9" alt="Python" />
-  <img src="https://img.shields.io/badge/Selenium-000000?style=for-the-badge&logo=selenium&logoColor=deaaf9" alt="Selenium" />
-  <img src="https://img.shields.io/badge/Excel_·_win32com-000000?style=for-the-badge&logo=microsoftexcel&logoColor=deaaf9" alt="Excel / win32com" />
-  <img src="https://img.shields.io/badge/status-finalizado-8323B5?style=for-the-badge" alt="Status: finalizado" />
+  <img src="../assets/readme/base-geral/caminho.svg" width="100%" alt="Caminho dos dados: o robô baixa os arquivos de origem, compara com a base mestra e grava só o que mudou"/>
+  <br>
+  <sub>O caminho dos dados, das planilhas de origem à base mestra</sub>
 </div>
 
 <br>
 
-## ⋆˚✮ Contexto
+<h2 align="center"><samp>⋆˚✮ Contexto</samp></h2>
 
-A base mestra de pedidos alimenta os indicadores do setor e precisa
-refletir, o mais próximo possível do tempo real, o que está nas planilhas
-de origem do SharePoint e do Google Sheets. Este robô automatiza essa
-sincronização, em ciclo contínuo.
+<br>
 
-## ⋆˚✮ Funcionalidades
+<img align="left" width="36" src="../assets/readme/icone-info-3.svg" alt=""/> A base mestra de pedidos alimenta os indicadores do setor e precisa refletir, o mais próximo possível do tempo real, o que está nas planilhas de origem do SharePoint e do Google Sheets. Este robô automatiza essa sincronização: compara pedido a pedido, grava só o que mudou e direciona cada um para a aba certa.
 
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| Download automático das origens | Baixa os arquivos de Controle de Emissão e Solicitação de Etiquetas a cada ciclo |
-| Sincronização sem duplicar | Compara pedido a pedido e só atualiza, adiciona ou ignora conforme o caso |
-| Exclusão segura | Remove da base um pedido que já não existe mais na origem, sempre com cópia de segurança prévia |
-| Classificação automática por aba | Direciona cada pedido para a aba certa da base conforme o motivo e a categoria |
-| Pausa noturna | Encerra e retoma automaticamente, sem intervenção manual |
+<br>
 
-## ⋆˚✮ Destaques técnicos
+<h2 align="center"><samp>⋆˚✮ Funcionalidades</samp></h2>
 
-- **Exclusão segura** — antes de remover um pedido que sumiu da origem,
-  salva uma cópia da lista de excluídos e uma cópia completa da base como
-  estava, versionadas por dia; se essa cópia de segurança falhar, nada é
-  excluído naquele ciclo.
-- **Retentativa com espera crescente** — até três tentativas de download
-  por arquivo de origem, com intervalo maior a cada nova tentativa.
-- **Classificação isolada por aba** — leitura e gravação de cada aba da
-  base acontecem em blocos independentes; uma falha numa aba não
-  interrompe a sincronização das outras.
-- **Continuidade com a rede indisponível** — o ciclo principal é
-  supervisionado e reiniciado após uma falha inesperada; enquanto a rede
-  está inacessível, os registros seguem numa pasta local, e o log
-  principal indica o período de indisponibilidade quando o acesso volta.
-- **Auto-instalação** — dependências e cópia do Chrome/Driver da rede na
-  primeira execução em cada máquina, com progresso visível na tela.
+<div align="center">
+  <img src="../assets/readme/base-geral/cartao-sincronizacao.svg" width="412" alt="Sincronização: Ciclo contínuo automático; Comparação pedido a pedido; Pedidos sem duplicação; Pausa noturna automática"/>
+  <img src="../assets/readme/base-geral/cartao-seguranca-dos-dados.svg" width="412" alt="Segurança dos dados: Cópia antes de cada exclusão; Lista de excluídos por dia; Gravação isolada por aba; Aba por motivo e categoria"/>
+</div>
 
-## ⋆˚✮ Aprofundamento do Projeto
+<br>
 
-### ✮ Como funciona
+<h2 align="center"><samp>⋆˚✮ Destaques técnicos</samp></h2>
 
-```text
-Inicia um novo ciclo automaticamente, em intervalo fixo
-│
-├─ Baixa os arquivos de origem
-│
-├─ Lê e limpa os dados (espaços, formatos, datas)
-├─ Compara pedido a pedido (chave: Pedido + Artigo + Data)
-│   ├─ Existe e mudou   → atualiza a linha
-│   ├─ Não existe       → adiciona no final
-│   ├─ Existe e igual   → ignora
-│   └─ Sumiu da origem  → remove da base, com cópia de segurança prévia
-│
-├─ Classifica cada pedido na aba certa
-│   ├─ Controle de Emissão              → PEDIDOS AGENDADOS
-│   ├─ Etiquetas, motivo padrão         → PEDIDOS FORA DE AGENDA
-│   ├─ Etiquetas, categoria do parceiro → aba do parceiro logístico
-│   └─ Etiquetas, sem impressão         → PEDIDOS FORA IMPRIMIR
-│
-└─ Grava na base mestra via Excel (arquivo temporário → rede)
-```
+<br>
 
-### ✮ Pré-Requisitos
+<img align="left" width="36" src="../assets/readme/icone-trava.svg" alt=""/> **Exclusão segura:** antes de remover um pedido que saiu da origem, salva a lista de excluídos e uma cópia completa da base, versionadas por dia; a exclusão só acontece com essa cópia pronta.
 
-Este robô depende da rede corporativa e das planilhas de origem — não é
-executável fora desse ambiente, nem para teste. Este repositório está
-publicado como peça de portfólio.
+<img align="left" width="36" src="../assets/readme/icone-atualizar.svg" alt=""/> **Retentativa com espera crescente:** até três tentativas de download por arquivo de origem, com intervalo maior a cada nova tentativa.
 
-| Ferramenta | Motivo |
-| :--- | :--- |
-| Python 3.10+ | Interpretador que executa o robô |
-| Windows | Único sistema operacional suportado |
-| Acesso à rede corporativa | Cópia do Chrome/Driver e gravação da base mestra final |
+<img align="left" width="36" src="../assets/readme/icone-grupos.svg" alt=""/> **Classificação isolada por aba:** leitura e gravação de cada aba acontecem em blocos independentes, e cada aba é sincronizada por conta própria.
 
-### ✮ Configuração
+<img align="left" width="36" src="../assets/readme/icone-nuvem.svg" alt=""/> **Continuidade sem rede:** o ciclo principal é supervisionado e reiniciado quando necessário; sem acesso à rede, os registros seguem em uma pasta local, e o log principal indica o período de indisponibilidade.
 
-⋆˚✮ A configuração real fica em `.env` (não versionado). Referências em
-`env.exemplo`.
+<img align="left" width="36" src="../assets/readme/icone-baixar.svg" alt=""/> **Autoinstalação:** dependências e cópia do Chrome e do Chromedriver da rede na primeira execução de cada máquina, com progresso visível na tela.
 
-| Variável | O que controla |
-| :--- | :--- |
-| `LOGIN_EMAIL` / `LOGIN_SENHA` | Login de acesso às planilhas de origem |
-| `CAMINHO_REDE` | Caminho de rede da base mestra final |
-| `LINK_EMISSAO` / `LINK_ETIQUETAS` | Links dos arquivos de origem |
-| `NOME_ARQ_EMISSAO` / `NOME_ARQ_ETIQUETAS` | Nomes esperados dos arquivos baixados |
-| `CATEGORIA_PARCEIRO` | Aba/categoria do parceiro logístico especial |
-| `CAMINHO_REDE_BIN` | Pasta de rede com Chrome/Driver, copiada para o PC na 1ª execução |
+<br>
 
-## ⋆˚✮ Stack
+<h2 align="center"><samp>⋆˚✮ Aprofundamento do Projeto</samp></h2>
 
-`Python 3.10+` · `Selenium` · `pywin32 / win32com` · `pandas` ·
-`openpyxl` · `customtkinter` · `pystray` · Somente Windows
+<h3 align="center"><samp>✮ Como funciona</samp></h3>
 
-## ⋆˚✮ Autora
+<div align="center">
+  <img src="../assets/readme/base-geral/etapa-ao-iniciar-o-ciclo.svg" width="412" alt="1. Ao iniciar o ciclo: Baixa os arquivos de origem; Tenta cada download até três vezes; Limpa espaços, formatos e datas; Usa pedido, artigo e data como chave"/>
+  <img src="../assets/readme/base-geral/etapa-ao-comparar-os-pedidos.svg" width="412" alt="2. Ao comparar os pedidos: Atualiza a linha que mudou; Adiciona o pedido novo no final; Ignora o que já está igual; Remove, com cópia, o que saiu da origem"/>
+  <img src="../assets/readme/base-geral/etapa-ao-classificar-cada-um.svg" width="412" alt="3. Ao classificar cada um: Separa os pedidos agendados; Separa os pedidos fora de agenda; Reúne os pedidos do parceiro logístico; Separa os pedidos sem impressão"/>
+  <img src="../assets/readme/base-geral/etapa-ao-gravar-na-base.svg" width="412" alt="4. Ao gravar na base: Monta o resultado em arquivo temporário; Grava na base mestra pelo Excel; Envia o arquivo final para a rede; Mantém o registro local sem a rede"/>
+</div>
 
-Feito por [Rhebecca Tainara](https://linkedin.com/in/rhebecca-tainara)
+<h3 align="center"><samp>✮ Pré-Requisitos</samp></h3>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:8323b5,100:000000&section=footer" alt=""/>
+<img align="left" width="36" src="../assets/readme/icone-info.svg" alt=""/> Este robô depende da rede corporativa e das planilhas de origem e não é executável fora desse ambiente, nem para teste. Este repositório está publicado como peça de portfólio.
+
+<div align="center">
+  <img src="../assets/readme/ferramenta-python-3-10.svg" width="412" alt="Python 3.10+: execução dos robôs"/>
+  <img src="../assets/readme/ferramenta-windows.svg" width="412" alt="Windows: ambiente das automações"/>
+  <img src="../assets/readme/ferramenta-microsoft-excel.svg" width="412" alt="Microsoft Excel: atualização de consultas via win32com"/>
+  <img src="../assets/readme/ferramenta-rede-corporativa.svg" width="412" alt="Rede corporativa: pastas, planilhas e portal internos"/>
+</div>
+
+<h3 align="center"><samp>✮ Configuração</samp></h3>
+
+<img align="left" width="36" src="../assets/readme/icone-engrenagem.svg" alt=""/> A configuração real fica em `.env` (não versionado). Referências em [`env.exemplo`](./env.exemplo).<br><br>
+
+<div align="center">
+  <img src="../assets/readme/base-geral/ajuste-origens.svg" width="412" alt="Origens. LOGIN_EMAIL / LOGIN_SENHA: acesso às planilhas de origem; LINK_EMISSAO / LINK_ETIQUETAS: links dos arquivos de origem; NOME_ARQ_EMISSAO / NOME_ARQ_ETIQUETAS: nomes esperados dos arquivos baixados"/>
+  <img src="../assets/readme/base-geral/ajuste-rede.svg" width="412" alt="Rede. CAMINHO_REDE: base mestra final; CATEGORIA_PARCEIRO: aba do parceiro logístico; CAMINHO_REDE_BIN: Chrome e Chromedriver da primeira execução"/>
+</div>
+
+<br>
+
+<h2 align="center"><samp>⋆˚✮ Stack</samp></h2>
+
+<div align="center">
+  <img src="../assets/readme/stack-python.svg" width="98" alt="Python"/>
+  <img src="../assets/readme/stack-selenium.svg" width="98" alt="Selenium"/>
+  <img src="../assets/readme/stack-pandas.svg" width="98" alt="pandas"/>
+  <img src="../assets/readme/stack-excel.svg" width="98" alt="Excel"/>
+  <img src="../assets/readme/stack-chrome.svg" width="98" alt="Chrome"/>
+  <img src="../assets/readme/stack-windows.svg" width="98" alt="Windows"/>
+  <img src="../assets/readme/stack-customtkinter.svg" width="98" alt="customtkinter"/>
+  <img src="../assets/readme/stack-pystray.svg" width="98" alt="pystray"/>
+</div>
+
+<br>
+<br>
+
+<div align="center">
+  <samp>Feito por <a href="https://linkedin.com/in/rhebecca-tainara">Rhebecca Santos</a></samp>
+  <br>
+  <sub><a href="./DOCUMENTACAO.md">Documentação técnica</a> · <a href="../README.md">Todos os robôs</a> · <a href="../LICENSE">Licença</a></sub>
+</div>
+
+<br>
+
+<img src="../assets/readme/rodape.svg" width="100%" alt=""/>
